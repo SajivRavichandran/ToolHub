@@ -1,0 +1,47 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "ToolHub Overlay",
+  "version": "0.1.0",
+  "identifier": "com.sajiv.toolhub.overlay",
+  "build": {
+    "frontendDist": "../desktop"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "security": {
+      "csp": "default-src 'self'; frame-src http://localhost:3000 http://127.0.0.1:3000; img-src 'self' data: http://localhost:3000 http://127.0.0.1:3000; style-src 'self' 'unsafe-inline'; font-src 'self' data:; script-src 'self'; connect-src 'self' http://localhost:3000 http://127.0.0.1:3000"
+    },
+    "windows": [
+      {
+        "label": "overlay",
+        "title": "ToolHub Overlay",
+        "width": 920,
+        "height": 720,
+        "minWidth": 920,
+        "minHeight": 720,
+        "resizable": false,
+        "decorations": false,
+        "transparent": true,
+        "alwaysOnTop": true,
+        "skipTaskbar": true,
+        "shadow": false,
+        "focus": false,
+        "visible": false,
+        "center": false
+      }
+    ]
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.ico"
+    ],
+    "windows": {
+      "webviewInstallMode": { "type": "downloadBootstrapper" }
+    }
+  }
+}

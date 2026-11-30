@@ -9,7 +9,11 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "test": "vitest run"
+    "test": "vitest run",
+    "tauri": "tauri",
+    "desktop:icons": "node src-tauri/icons/generate-icons.mjs",
+    "desktop:dev": "tauri dev",
+    "desktop:build": "tauri build"
   },
   "dependencies": {
     "asn1js": "^4.0.0",
@@ -33,6 +37,7 @@
     "postcss": "8.4.39",
     "tailwindcss": "3.4.10",
     "typescript": "5.5.3",
-    "vitest": "^2.1.9"
+    "vitest": "^2.1.9",
+    "@tauri-apps/cli": "^2"
   }
 }

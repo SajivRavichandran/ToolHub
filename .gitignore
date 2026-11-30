@@ -22,3 +22,10 @@ tsconfig.tsbuildinfo
 
 # Generated pdf.js worker (copied from node_modules at build time)
 /public/pdf.worker.min.mjs
+
+# Tauri desktop shell build artifacts
+/src-tauri/target/
+/src-tauri/gen/
+# Generated placeholder icons (regenerate with: npm run desktop:icons)
+/src-tauri/icons/*.png
+/src-tauri/icons/*.ico

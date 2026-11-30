@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ToolHub Overlay</title>
+    <link rel="stylesheet" href="shell.css" />
+  </head>
+  <body class="collapsed">
+    <!-- Collapsed handle -->
+    <div id="pill" class="pill" title="Hover to open ToolHub">
+      <span class="pill-mark">✦</span>
+      <span class="pill-label">ToolHub</span>
+      <span class="pill-chev">⌄</span>
+    </div>
+
+    <!-- Expanded panel -->
+    <section id="panel" class="panel" aria-hidden="true">
+      <header class="panel-bar">
+        <span class="panel-mark">✦</span>
+        <span class="panel-title">ToolHub</span>
+        <span class="spacer"></span>
+        <button id="pin" class="icon-btn" title="Pin open (Ctrl+Shift+Space)">
+          <span class="pin-dot"></span> Pin
+        </button>
+        <button id="collapse" class="icon-btn" title="Collapse">▾</button>
+      </header>
+
+      <div class="stage">
+        <iframe
+          id="app"
+          title="ToolHub"
+          referrerpolicy="no-referrer"
+          sandbox="allow-same-origin allow-scripts allow-forms allow-popups allow-downloads"
+        ></iframe>
+
+        <div id="status" class="status" hidden>
+          <div class="status-card">
+            <div class="spinner"></div>
+            <p id="status-msg">Connecting to the ToolHub server…</p>
+            <button id="retry" class="retry-btn">Retry</button>
+            <p class="status-hint">
+              The overlay shows your local server at
+              <code>http://localhost:3000</code>. If it isn't running, start it
+              (it normally auto-starts at logon).
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <script src="shell.js"></script>
+  </body>
+</html>

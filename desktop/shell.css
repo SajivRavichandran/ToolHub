@@ -1,0 +1,231 @@
+/* Geometry mirrors the constants in src-tauri/src/main.rs (logical px). */
+:root {
+  --win-w: 920px;
+  --win-h: 720px;
+  --top: 8px;
+  --pill-w: 248px;
+  --pill-h: 44px;
+  --panel-w: 900px;
+  --panel-h: 700px;
+  --radius: 16px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --glass: rgba(22, 23, 28, 0.62);
+  --glass-strong: rgba(20, 21, 26, 0.82);
+  --stroke: rgba(255, 255, 255, 0.12);
+  --text: rgba(255, 255, 255, 0.92);
+  --muted: rgba(255, 255, 255, 0.55);
+  --accent: #3b82f6;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  width: var(--win-w);
+  height: var(--win-h);
+  overflow: hidden;
+  background: transparent; /* the window itself is transparent + acrylic */
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  color: var(--text);
+  -webkit-user-select: none;
+  user-select: none;
+  cursor: default;
+}
+
+/* ---------------------------------------------------------------- Pill --- */
+.pill {
+  position: absolute;
+  top: var(--top);
+  left: 50%;
+  transform: translateX(-50%);
+  width: var(--pill-w);
+  height: var(--pill-h);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: var(--glass);
+  border: 1px solid var(--stroke);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+  backdrop-filter: blur(12px) saturate(140%);
+  opacity: 1;
+  transition: opacity 0.18s var(--ease), transform 0.22s var(--ease);
+}
+.pill-mark {
+  color: var(--accent);
+  font-size: 14px;
+}
+.pill-label {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+}
+.pill-chev {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* --------------------------------------------------------------- Panel --- */
+.panel {
+  position: absolute;
+  top: var(--top);
+  left: 50%;
+  transform: translateX(-50%) translateY(-10px) scale(0.98);
+  transform-origin: top center;
+  width: var(--panel-w);
+  height: var(--panel-h);
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius);
+  background: var(--glass-strong);
+  border: 1px solid var(--stroke);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.5);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  backdrop-filter: blur(22px) saturate(150%);
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s var(--ease), transform 0.24s var(--ease);
+}
+
+/* State machine: body.collapsed vs body.expanded */
+body.collapsed .pill {
+  opacity: 1;
+}
+body.expanded .pill {
+  opacity: 0;
+  transform: translateX(-50%) scale(0.9);
+  pointer-events: none;
+}
+body.expanded .panel {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.panel-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 12px 0 16px;
+  border-bottom: 1px solid var(--stroke);
+  background: rgba(255, 255, 255, 0.03);
+  -webkit-app-region: drag;
+}
+.panel-mark {
+  color: var(--accent);
+}
+.panel-title {
+  font-size: 13px;
+  font-weight: 600;
+}
+.spacer {
+  flex: 1;
+}
+.icon-btn {
+  -webkit-app-region: no-drag;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 10px;
+  font-size: 12px;
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--stroke);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.icon-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+.pin-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--muted);
+  transition: background 0.15s, box-shadow 0.15s;
+}
+body.pinned .pin-dot {
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent);
+}
+
+.stage {
+  position: relative;
+  flex: 1;
+  background: #0b0b0d;
+}
+#app {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+/* ------------------------------------------------------- Status / offline */
+.status {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #0b0b0d;
+}
+.status-card {
+  text-align: center;
+  max-width: 360px;
+  padding: 28px;
+}
+.status-card p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+#status-msg {
+  color: var(--text);
+  font-size: 14px;
+  margin-top: 16px;
+}
+.status-hint code {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.08);
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+.spinner {
+  width: 26px;
+  height: 26px;
+  margin: 0 auto;
+  border: 3px solid rgba(255, 255, 255, 0.15);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.retry-btn {
+  margin-top: 14px;
+  padding: 7px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #fff;
+  background: var(--accent);
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.retry-btn:hover {
+  filter: brightness(1.1);
+}
