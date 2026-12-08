@@ -7,6 +7,7 @@ import { meta as jwtCreator } from "@/tools/jwt-creator/meta";
 import { meta as rewrite } from "@/tools/rewrite/meta";
 import { meta as jsonFormatter } from "@/tools/json-formatter/meta";
 import { meta as wordCounter } from "@/tools/word-counter/meta";
+import { meta as textCompare } from "@/tools/text-compare/meta";
 import { meta as base64 } from "@/tools/base64/meta";
 
 /**
@@ -24,5 +25,6 @@ export const toolMetas: ToolMeta[] = [
   rewrite,
   jsonFormatter,
   wordCounter,
+  textCompare,
   base64,
 ];

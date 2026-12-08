@@ -10,6 +10,7 @@ import { CsrGenerator } from "@/tools/csr-generator/Tool";
 import { JwtCreator } from "@/tools/jwt-creator/Tool";
 import { JsonFormatter } from "@/tools/json-formatter/Tool";
 import { WordCounter } from "@/tools/word-counter/Tool";
+import { TextCompare } from "@/tools/text-compare/Tool";
 import { Base64Tool } from "@/tools/base64/Tool";
 
 /**
@@ -23,6 +24,7 @@ const componentById: Record<string, ComponentType<ToolComponentProps>> = {
   "jwt-creator": JwtCreator,
   "json-formatter": JsonFormatter,
   "word-counter": WordCounter,
+  "text-compare": TextCompare,
   base64: Base64Tool,
 };
 
