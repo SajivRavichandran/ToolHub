@@ -5,12 +5,21 @@ import { tools, getTool } from "@/tools/registry";
 import type { Tool } from "@/tools/types";
 import { HealthBanner } from "@/components/HealthBanner";
 import { ThemeToggle } from "@/components/ThemeToggle";
+import { setHandoff } from "@/lib/tool-handoff";
 
 export default function Home() {
   const [activeId, setActiveId] = useState<string | null>(null);
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
   const active = (activeId ? getTool(activeId) : null) ?? null;
+
+  // Cross-tool navigation (e.g. "Open in Decoder"), with an optional in-memory
+  // payload handed to the target tool. Never persisted.
+  const openTool = useCallback((id: string, payload?: unknown) => {
+    if (payload !== undefined) setHandoff(id, payload);
+    setActiveId(id);
+    setSidebarOpen(false);
+  }, []);
 
   // Number-key shortcuts (1-9) open the matching tool from the home screen.
   const onKey = useCallback((e: KeyboardEvent) => {
@@ -63,7 +72,7 @@ export default function Home() {
           />
           <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-6 sm:px-6">
             {active ? (
-              <ToolPanel tool={active} />
+              <ToolPanel tool={active} openTool={openTool} />
             ) : (
               <HomeGrid onSelect={setActiveId} />
             )}
@@ -215,7 +224,13 @@ function HomeGrid({ onSelect }: { onSelect: (id: string) => void }) {
   );
 }
 
-function ToolPanel({ tool }: { tool: Tool }) {
+function ToolPanel({
+  tool,
+  openTool,
+}: {
+  tool: Tool;
+  openTool: (id: string, payload?: unknown) => void;
+}) {
   const Component = tool.component;
   return (
     <div className="flex flex-col gap-5">
@@ -228,7 +243,7 @@ function ToolPanel({ tool }: { tool: Tool }) {
           </p>
         </div>
       </div>
-      <Component tool={tool} />
+      <Component tool={tool} openTool={openTool} />
     </div>
   );
 }

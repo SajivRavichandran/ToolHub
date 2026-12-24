@@ -8,10 +8,14 @@ import { LlmRunner } from "@/components/LlmRunner";
 import { RewriteRunner } from "@/tools/rewrite/Tool";
 import { CsrGenerator } from "@/tools/csr-generator/Tool";
 import { JwtCreator } from "@/tools/jwt-creator/Tool";
+import { JwtDecoder } from "@/tools/jwt-decoder/Tool";
 import { JsonFormatter } from "@/tools/json-formatter/Tool";
 import { WordCounter } from "@/tools/word-counter/Tool";
 import { TextCompare } from "@/tools/text-compare/Tool";
 import { Base64Tool } from "@/tools/base64/Tool";
+import { UrlTools } from "@/tools/url-tools/Tool";
+import { UuidGenerator } from "@/tools/uuid/Tool";
+import { HashTool } from "@/tools/hash/Tool";
 
 /**
  * Map of toolId -> React component. Local tools provide their own component.
@@ -22,10 +26,14 @@ const componentById: Record<string, ComponentType<ToolComponentProps>> = {
   rewrite: RewriteRunner,
   "csr-generator": CsrGenerator,
   "jwt-creator": JwtCreator,
+  "jwt-decoder": JwtDecoder,
   "json-formatter": JsonFormatter,
   "word-counter": WordCounter,
   "text-compare": TextCompare,
   base64: Base64Tool,
+  "url-tools": UrlTools,
+  uuid: UuidGenerator,
+  hash: HashTool,
 };
 
 /** Fully-assembled tools (metadata + component), in registry order. */

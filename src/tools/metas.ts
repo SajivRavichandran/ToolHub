@@ -4,11 +4,15 @@ import { meta as summarizer } from "@/tools/summarizer/meta";
 import { meta as explainCode } from "@/tools/explain-code/meta";
 import { meta as csrGenerator } from "@/tools/csr-generator/meta";
 import { meta as jwtCreator } from "@/tools/jwt-creator/meta";
+import { meta as jwtDecoder } from "@/tools/jwt-decoder/meta";
 import { meta as rewrite } from "@/tools/rewrite/meta";
 import { meta as jsonFormatter } from "@/tools/json-formatter/meta";
 import { meta as wordCounter } from "@/tools/word-counter/meta";
 import { meta as textCompare } from "@/tools/text-compare/meta";
 import { meta as base64 } from "@/tools/base64/meta";
+import { meta as urlTools } from "@/tools/url-tools/meta";
+import { meta as uuid } from "@/tools/uuid/meta";
+import { meta as hash } from "@/tools/hash/meta";
 
 /**
  * The single ordered list of tools. This is the ONLY place a new tool's
@@ -22,9 +26,13 @@ export const toolMetas: ToolMeta[] = [
   explainCode,
   csrGenerator,
   jwtCreator,
+  jwtDecoder,
   rewrite,
   jsonFormatter,
   wordCounter,
   textCompare,
   base64,
+  urlTools,
+  uuid,
+  hash,
 ];

@@ -39,7 +39,7 @@ const DEFAULT_PAYLOAD = pretty({ sub: "1234567890", name: "John Doe" });
 
 type Tab = "create" | "decode";
 
-export function JwtCreator(_props: ToolComponentProps) {
+export function JwtCreator({ openTool }: ToolComponentProps) {
   const [tab, setTab] = useState<Tab>("create");
 
   // ---- Create state ----
@@ -493,6 +493,9 @@ export function JwtCreator(_props: ToolComponentProps) {
                 <div className="ml-auto flex gap-2">
                   <CopyButton text={token} />
                   <MiniButton onClick={openInDecode}>Open in Decode &amp; Verify →</MiniButton>
+                  <MiniButton onClick={() => openTool?.("jwt-decoder", token)}>
+                    Open in Decoder →
+                  </MiniButton>
                 </div>
               </div>
               <TokenParts token={token} />

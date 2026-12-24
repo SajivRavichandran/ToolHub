@@ -29,6 +29,11 @@ export interface ToolMeta {
 /** Props passed to every tool component by the tool panel. */
 export interface ToolComponentProps {
   tool: ToolMeta;
+  /**
+   * Switch to another tool by id, optionally handing it an in-memory payload
+   * (see lib/tool-handoff). Used for cross-links like "Open in Decoder".
+   */
+  openTool?: (id: string, payload?: unknown) => void;
 }
 
 /** A fully-assembled tool: its metadata plus its React UI component. */
