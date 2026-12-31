@@ -1,5 +1,36 @@
 # Changelog
 
+## Batch 2 — Data formatters & regex (2026-12-31)
+
+Everything runs locally in the browser — no network calls, no uploads, no
+logging or persistence of inputs. One new dependency: `js-yaml` (YAML has no
+built-in Web API).
+
+### Added
+
+- **XML Formatter** (`xml-formatter`) — pretty-print, minify, and
+  well-formedness check (tag balance, mismatched/unclosed tags) via a pure
+  tokenizer (no DOMParser), so behaviour matches in-browser and in tests.
+  Handles comments, CDATA, processing instructions, declarations, self-closing
+  tags, and quoted `>` in attributes.
+- **YAML ↔ JSON** (`yaml-tools`) — convert both directions and validate YAML,
+  backed by `js-yaml`.
+- **Regex Tester** (`regex-tester`) — live match highlighting, per-match capture
+  groups (numbered and named), flag toggles (g/i/m/s/u/y), and a replace preview
+  with `$1`/`$<name>` backreferences. Zero-width-match safe.
+
+### Changed
+
+- **JSON Formatter → JSON Tools** (`json-formatter`) — rebuilt as a tabbed tool:
+  Format/Minify (now with deterministic `line:column` parse errors), Sort keys
+  (recursive), Escape/Unescape, JSON → TypeScript types, and a structural JSON
+  Diff. Core logic extracted to a tested `json.ts` module.
+
+### Internal
+
+- Unit tests (Vitest) for every new/changed module: `json`, `xml`, `yaml`,
+  `regex`.
+
 ## Batch 1 — Core encoders & decoders (2026-12-24)
 
 Developer/integration tools inspired by jellykit.org. Everything runs locally

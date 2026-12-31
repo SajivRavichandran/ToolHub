@@ -16,6 +16,9 @@ import { Base64Tool } from "@/tools/base64/Tool";
 import { UrlTools } from "@/tools/url-tools/Tool";
 import { UuidGenerator } from "@/tools/uuid/Tool";
 import { HashTool } from "@/tools/hash/Tool";
+import { XmlFormatter } from "@/tools/xml-formatter/Tool";
+import { YamlTools } from "@/tools/yaml-tools/Tool";
+import { RegexTester } from "@/tools/regex-tester/Tool";
 
 /**
  * Map of toolId -> React component. Local tools provide their own component.
@@ -34,6 +37,9 @@ const componentById: Record<string, ComponentType<ToolComponentProps>> = {
   "url-tools": UrlTools,
   uuid: UuidGenerator,
   hash: HashTool,
+  "xml-formatter": XmlFormatter,
+  "yaml-tools": YamlTools,
+  "regex-tester": RegexTester,
 };
 
 /** Fully-assembled tools (metadata + component), in registry order. */

@@ -13,6 +13,9 @@ import { meta as base64 } from "@/tools/base64/meta";
 import { meta as urlTools } from "@/tools/url-tools/meta";
 import { meta as uuid } from "@/tools/uuid/meta";
 import { meta as hash } from "@/tools/hash/meta";
+import { meta as xmlFormatter } from "@/tools/xml-formatter/meta";
+import { meta as yamlTools } from "@/tools/yaml-tools/meta";
+import { meta as regexTester } from "@/tools/regex-tester/meta";
 
 /**
  * The single ordered list of tools. This is the ONLY place a new tool's
@@ -29,10 +32,13 @@ export const toolMetas: ToolMeta[] = [
   jwtDecoder,
   rewrite,
   jsonFormatter,
+  xmlFormatter,
+  yamlTools,
   wordCounter,
   textCompare,
   base64,
   urlTools,
   uuid,
   hash,
+  regexTester,
 ];
