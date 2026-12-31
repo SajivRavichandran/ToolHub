@@ -16,6 +16,11 @@ import { meta as hash } from "@/tools/hash/meta";
 import { meta as xmlFormatter } from "@/tools/xml-formatter/meta";
 import { meta as yamlTools } from "@/tools/yaml-tools/meta";
 import { meta as regexTester } from "@/tools/regex-tester/meta";
+import { meta as redactor } from "@/tools/redactor/meta";
+import { meta as curlConverter } from "@/tools/curl-converter/meta";
+import { meta as secretGen } from "@/tools/secret-gen/meta";
+import { meta as httpReference } from "@/tools/http-reference/meta";
+import { meta as mockJson } from "@/tools/mock-json/meta";
 
 /**
  * The single ordered list of tools. This is the ONLY place a new tool's
@@ -41,4 +46,9 @@ export const toolMetas: ToolMeta[] = [
   uuid,
   hash,
   regexTester,
+  redactor,
+  curlConverter,
+  secretGen,
+  mockJson,
+  httpReference,
 ];

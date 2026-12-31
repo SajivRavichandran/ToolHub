@@ -1,5 +1,34 @@
 # Changelog
 
+## Batch 3 — Security & integration helpers (2026-12-31)
+
+Everything runs locally in the browser — no network calls, no uploads, no
+logging or persistence of inputs. No new dependencies.
+
+### Added
+
+- **Text Redactor** (`redactor`) — detects and masks emails, phone numbers,
+  credit cards, SSNs, IPv4/IPv6, JWTs and API keys in a single combined-regex
+  pass; per-category toggles, `[LABEL]` or block `████` masking, live counts.
+- **cURL Converter** (`curl-converter`) — parses a `curl` command (method, URL,
+  headers, data, `--json`, `-F` form, `-u` basic auth, `-G` query, cookies) and
+  emits JavaScript `fetch` and Python `requests` code. Quote- and
+  continuation-aware tokenizer.
+- **Secret & TOTP** (`secret-gen`) — random secrets (hex / base64 / base64url)
+  and passwords (configurable character sets, rejection-sampled), plus a live
+  RFC 6238 TOTP generator (base32 secret, SHA-1/256/512, 6–8 digits) with a 30s
+  countdown. Verified against the RFC 6238 test vectors.
+- **HTTP Reference** (`http-reference`) — searchable status-code and
+  common-header reference (static data).
+- **Mock JSON** (`mock-json`) — generates fake JSON in bulk from a small
+  `{{token}}` template (uuid, names, email, int/float ranges, bool, date,
+  lorem, pick, …); exact tokens keep their JSON type.
+
+### Internal
+
+- Unit tests (Vitest) for `redact`, `curl`, `secret` (incl. RFC 6238 vectors),
+  and `mock` (deterministic via an injected RNG).
+
 ## Batch 2 — Data formatters & regex (2026-12-31)
 
 Everything runs locally in the browser — no network calls, no uploads, no

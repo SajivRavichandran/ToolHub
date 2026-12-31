@@ -19,6 +19,11 @@ import { HashTool } from "@/tools/hash/Tool";
 import { XmlFormatter } from "@/tools/xml-formatter/Tool";
 import { YamlTools } from "@/tools/yaml-tools/Tool";
 import { RegexTester } from "@/tools/regex-tester/Tool";
+import { Redactor } from "@/tools/redactor/Tool";
+import { CurlConverter } from "@/tools/curl-converter/Tool";
+import { SecretGen } from "@/tools/secret-gen/Tool";
+import { HttpReference } from "@/tools/http-reference/Tool";
+import { MockJson } from "@/tools/mock-json/Tool";
 
 /**
  * Map of toolId -> React component. Local tools provide their own component.
@@ -40,6 +45,11 @@ const componentById: Record<string, ComponentType<ToolComponentProps>> = {
   "xml-formatter": XmlFormatter,
   "yaml-tools": YamlTools,
   "regex-tester": RegexTester,
+  redactor: Redactor,
+  "curl-converter": CurlConverter,
+  "secret-gen": SecretGen,
+  "http-reference": HttpReference,
+  "mock-json": MockJson,
 };
 
 /** Fully-assembled tools (metadata + component), in registry order. */
